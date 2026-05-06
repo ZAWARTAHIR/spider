@@ -1,0 +1,180 @@
+/* ─── Admin Panel Layout ──────────────────────────────────── */
+.ap-layout { display: flex; min-height: 100vh; background: #06060f; color: #e2e8f0; font-family: 'Inter', 'Segoe UI', sans-serif; }
+
+/* ─── Sidebar ─────────────────────────────────────────────── */
+.ap-sidebar { width: 260px; background: #0a0a1a; border-right: 1px solid rgba(99,102,241,0.1); display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; z-index: 10; }
+.ap-sidebar-header { padding: 20px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(99,102,241,0.08); }
+.ap-logo-icon { font-size: 1.4rem; color: #a5b4fc; }
+.ap-sidebar-header h2 { font-size: 1.1rem; font-weight: 700; background: linear-gradient(135deg, #a5b4fc, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0; }
+.ap-role { font-size: 0.7rem; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 1px; }
+
+/* Nav */
+.ap-nav { flex: 1; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+.ap-nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: none; border: none; border-radius: 10px; color: rgba(255,255,255,0.5); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: left; font-family: inherit; }
+.ap-nav-item:hover { background: rgba(99,102,241,0.08); color: #a5b4fc; }
+.ap-nav-item.active { background: rgba(99,102,241,0.15); color: #a5b4fc; font-weight: 600; }
+.ap-nav-icon { font-size: 1.1rem; }
+
+/* Sidebar Footer */
+.ap-sidebar-footer { padding: 16px; border-top: 1px solid rgba(99,102,241,0.08); }
+.ap-user-info { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.ap-user-avatar { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #6366f1, #4f46e5); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; color: #fff; flex-shrink: 0; }
+.ap-user-name { font-size: 0.85rem; font-weight: 600; color: #fff; display: block; }
+.ap-user-email { font-size: 0.72rem; color: rgba(255,255,255,0.35); display: block; }
+.ap-logout-btn { width: 100%; padding: 8px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.15); border-radius: 8px; color: #fca5a5; font-size: 0.82rem; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+.ap-logout-btn:hover { background: rgba(239,68,68,0.2); }
+
+/* ─── Main Content ────────────────────────────────────────── */
+.ap-main { flex: 1; margin-left: 260px; display: flex; flex-direction: column; }
+.ap-topbar { padding: 20px 28px; border-bottom: 1px solid rgba(99,102,241,0.08); display: flex; align-items: center; justify-content: space-between; background: rgba(10,10,26,0.8); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 5; }
+.ap-topbar h1 { font-size: 1.2rem; font-weight: 700; color: #fff; margin: 0; display: flex; align-items: center; gap: 8px; }
+.ap-refresh-btn { padding: 6px 14px; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.15); border-radius: 8px; color: #a5b4fc; font-size: 0.82rem; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+.ap-refresh-btn:hover { background: rgba(99,102,241,0.2); }
+.ap-content { flex: 1; padding: 24px 28px; overflow-y: auto; }
+
+/* ─── Loading & Toast ─────────────────────────────────────── */
+.ap-loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 60px; color: rgba(255,255,255,0.4); }
+.ap-spinner { width: 24px; height: 24px; border: 2.5px solid rgba(99,102,241,0.2); border-top-color: #6366f1; border-radius: 50%; animation: ap-spin 0.7s linear infinite; }
+@keyframes ap-spin { to { transform: rotate(360deg); } }
+.ap-success-toast { margin: 0 28px; padding: 10px 16px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.2); border-radius: 10px; color: #86efac; font-size: 0.85rem; animation: ap-slide-in 0.3s; }
+@keyframes ap-slide-in { from { opacity: 0; transform: translateY(-10px); } }
+
+/* ─── Dashboard ───────────────────────────────────────────── */
+.ap-stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.ap-stat-card { padding: 20px; background: rgba(15,15,35,0.5); border: 1px solid rgba(99,102,241,0.08); border-radius: 14px; text-align: center; transition: transform 0.2s, border-color 0.2s; }
+.ap-stat-card:hover { transform: translateY(-2px); }
+.ap-stat-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; font-size: 1.3rem; margin-bottom: 10px; }
+.ap-stat-num { font-size: 1.8rem; font-weight: 800; color: #fff; }
+.ap-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+.ap-dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ap-panel { padding: 20px; background: rgba(15,15,35,0.5); border: 1px solid rgba(99,102,241,0.08); border-radius: 14px; }
+.ap-panel h3 { font-size: 0.95rem; font-weight: 600; color: #fff; margin: 0 0 14px 0; }
+
+/* Bar Chart */
+.ap-chart-bars { display: flex; flex-direction: column; gap: 10px; }
+.ap-bar-row { display: flex; align-items: center; gap: 10px; }
+.ap-bar-label { width: 80px; font-size: 0.78rem; color: rgba(255,255,255,0.5); text-transform: capitalize; }
+.ap-bar-track { flex: 1; height: 8px; background: rgba(99,102,241,0.08); border-radius: 4px; overflow: hidden; }
+.ap-bar-fill { height: 100%; background: linear-gradient(90deg, #6366f1, #a5b4fc); border-radius: 4px; transition: width 0.6s ease; min-width: 4px; }
+.ap-bar-val { width: 24px; font-size: 0.78rem; color: #a5b4fc; font-weight: 600; text-align: right; }
+
+/* Mini List */
+.ap-mini-list { display: flex; flex-direction: column; gap: 8px; }
+.ap-mini-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; transition: background 0.2s; }
+.ap-mini-item:hover { background: rgba(99,102,241,0.05); }
+.ap-mini-avatar { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #6366f1, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: #fff; flex-shrink: 0; }
+.ap-mini-info { flex: 1; min-width: 0; }
+.ap-mini-name { font-size: 0.82rem; font-weight: 600; color: #fff; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-mini-sub { font-size: 0.72rem; color: rgba(255,255,255,0.35); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-mini-time { font-size: 0.72rem; color: rgba(255,255,255,0.3); white-space: nowrap; }
+
+/* ─── Section ─────────────────────────────────────────────── */
+.ap-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.ap-section-header h2 { font-size: 1.1rem; font-weight: 700; color: #fff; margin: 0; }
+.ap-add-btn { padding: 8px 18px; background: linear-gradient(135deg, #6366f1, #4f46e5); border: none; border-radius: 10px; color: #fff; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; }
+.ap-add-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(99,102,241,0.3); }
+
+/* ─── Table ───────────────────────────────────────────────── */
+.ap-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(99,102,241,0.08); }
+.ap-table { width: 100%; border-collapse: collapse; }
+.ap-table thead { background: rgba(99,102,241,0.06); }
+.ap-table th { padding: 12px 14px; text-align: left; font-size: 0.76rem; font-weight: 600; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.5px; }
+.ap-table td { padding: 12px 14px; font-size: 0.85rem; border-top: 1px solid rgba(99,102,241,0.05); }
+.ap-table tr:hover { background: rgba(99,102,241,0.03); }
+.ap-td-title { font-weight: 600; color: #fff; max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-td-actions { display: flex; gap: 6px; }
+
+/* Badges */
+.ap-cat-badge { padding: 3px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; text-transform: capitalize; background: rgba(99,102,241,0.12); color: #a5b4fc; }
+.ap-cat-badge.hackathon { background: rgba(236,72,153,0.12); color: #f9a8d4; }
+.ap-cat-badge.workshop { background: rgba(20,184,166,0.12); color: #5eead4; }
+.ap-cat-badge.meetup { background: rgba(245,158,11,0.12); color: #fcd34d; }
+.ap-cat-badge.blog { background: rgba(139,92,246,0.12); color: #c4b5fd; }
+.ap-cat-badge.announcement { background: rgba(239,68,68,0.12); color: #fca5a5; }
+
+.ap-status-badge { padding: 3px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; text-transform: capitalize; }
+.ap-status-badge.upcoming, .ap-status-badge.active, .ap-status-badge.published { background: rgba(34,197,94,0.12); color: #86efac; }
+.ap-status-badge.ongoing, .ap-status-badge.draft { background: rgba(245,158,11,0.12); color: #fcd34d; }
+.ap-status-badge.completed, .ap-status-badge.inactive { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.35); }
+
+.ap-role-badge { padding: 3px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
+.ap-role-badge.admin { background: rgba(239,68,68,0.12); color: #fca5a5; }
+.ap-role-badge.user { background: rgba(99,102,241,0.12); color: #a5b4fc; }
+
+/* Action Buttons */
+.ap-edit-btn, .ap-del-btn { padding: 5px 8px; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.12); border-radius: 6px; cursor: pointer; font-size: 0.8rem; transition: all 0.2s; }
+.ap-edit-btn:hover { background: rgba(99,102,241,0.2); }
+.ap-del-btn { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.12); }
+.ap-del-btn:hover { background: rgba(239,68,68,0.18); }
+
+/* ─── Cards Grid (categories) ─────────────────────────────── */
+.ap-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.ap-cat-card { padding: 18px; background: rgba(15,15,35,0.5); border: 1px solid rgba(99,102,241,0.08); border-radius: 12px; transition: transform 0.2s; }
+.ap-cat-card:hover { transform: translateY(-2px); }
+.ap-cat-top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.ap-cat-icon { font-size: 1.4rem; }
+.ap-cat-top h3 { font-size: 0.95rem; font-weight: 600; color: #fff; margin: 0; }
+.ap-cat-name { font-size: 0.78rem; color: rgba(255,255,255,0.35); display: block; margin-bottom: 12px; }
+.ap-cat-actions { display: flex; gap: 8px; }
+
+/* ─── Chat Layout ─────────────────────────────────────────── */
+.ap-chat-layout { display: flex; height: calc(100vh - 140px); border-radius: 14px; border: 1px solid rgba(99,102,241,0.08); overflow: hidden; }
+.ap-chat-sidebar { width: 280px; background: rgba(10,10,26,0.6); border-right: 1px solid rgba(99,102,241,0.08); display: flex; flex-direction: column; }
+.ap-chat-sidebar h3 { padding: 16px; font-size: 0.92rem; font-weight: 600; color: #fff; margin: 0; border-bottom: 1px solid rgba(99,102,241,0.08); display: flex; align-items: center; gap: 8px; }
+.ap-badge { font-size: 0.72rem; background: rgba(99,102,241,0.2); padding: 2px 8px; border-radius: 10px; color: #a5b4fc; }
+.ap-conv-list { flex: 1; overflow-y: auto; padding: 8px; }
+.ap-conv-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; background: none; border: none; border-radius: 10px; cursor: pointer; transition: background 0.2s; text-align: left; font-family: inherit; color: inherit; }
+.ap-conv-item:hover { background: rgba(99,102,241,0.08); }
+.ap-conv-item.active { background: rgba(99,102,241,0.15); }
+.ap-conv-avatar { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #6366f1, #8b5cf6); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: #fff; flex-shrink: 0; }
+.ap-conv-info { flex: 1; min-width: 0; }
+.ap-conv-name { font-size: 0.85rem; font-weight: 600; color: #fff; display: block; }
+.ap-conv-preview { font-size: 0.75rem; color: rgba(255,255,255,0.35); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-unread-badge { background: #6366f1; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+
+.ap-chat-main { flex: 1; display: flex; flex-direction: column; background: rgba(6,6,15,0.5); }
+.ap-chat-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: rgba(255,255,255,0.25); }
+.ap-chat-empty span { font-size: 3rem; margin-bottom: 10px; }
+.ap-chat-header { padding: 14px 18px; border-bottom: 1px solid rgba(99,102,241,0.08); display: flex; align-items: center; gap: 12px; }
+.ap-chat-header h3 { font-size: 0.95rem; font-weight: 600; color: #fff; margin: 0; }
+.ap-messages { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.ap-msg { display: flex; }
+.ap-msg.sent { justify-content: flex-end; }
+.ap-msg-bubble { max-width: 70%; padding: 10px 14px; border-radius: 14px; background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.08); }
+.ap-msg.sent .ap-msg-bubble { background: rgba(99,102,241,0.2); border-color: rgba(99,102,241,0.2); }
+.ap-msg-bubble p { margin: 0; font-size: 0.88rem; color: #e2e8f0; line-height: 1.4; }
+.ap-msg-time { font-size: 0.68rem; color: rgba(255,255,255,0.25); display: block; margin-top: 4px; text-align: right; }
+
+/* ─── Modal ───────────────────────────────────────────────── */
+.ap-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 100; animation: ap-fade-in 0.2s; }
+@keyframes ap-fade-in { from { opacity: 0; } }
+.ap-modal { width: 90%; max-width: 520px; max-height: 85vh; background: #0f0f23; border: 1px solid rgba(99,102,241,0.15); border-radius: 16px; overflow-y: auto; animation: ap-modal-in 0.3s cubic-bezier(0.16,1,0.3,1); }
+@keyframes ap-modal-in { from { opacity: 0; transform: translateY(20px) scale(0.96); } }
+.ap-modal-header { padding: 18px 22px; border-bottom: 1px solid rgba(99,102,241,0.08); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: #0f0f23; z-index: 1; }
+.ap-modal-header h2 { font-size: 1.05rem; font-weight: 700; color: #fff; margin: 0; }
+.ap-modal-close { background: none; border: none; color: rgba(255,255,255,0.4); font-size: 1.1rem; cursor: pointer; padding: 4px 8px; border-radius: 6px; transition: all 0.2s; }
+.ap-modal-close:hover { background: rgba(255,255,255,0.06); color: #fff; }
+
+.ap-modal-form { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.ap-form-field { display: flex; flex-direction: column; gap: 5px; }
+.ap-form-field label { font-size: 0.8rem; font-weight: 600; color: rgba(255,255,255,0.5); }
+.ap-form-field input, .ap-form-field select, .ap-form-field textarea { padding: 10px 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; color: #fff; font-size: 0.88rem; outline: none; font-family: inherit; transition: border-color 0.2s; }
+.ap-form-field input:focus, .ap-form-field select:focus, .ap-form-field textarea:focus { border-color: rgba(99,102,241,0.4); }
+.ap-form-field textarea { resize: vertical; min-height: 80px; }
+.ap-form-field select { cursor: pointer; }
+.ap-form-field select option { background: #0f0f23; }
+.ap-form-error { padding: 8px 12px; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.15); border-radius: 8px; color: #fca5a5; font-size: 0.82rem; }
+.ap-submit-btn { padding: 11px; background: linear-gradient(135deg, #6366f1, #4f46e5); border: none; border-radius: 10px; color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; margin-top: 4px; }
+.ap-submit-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(99,102,241,0.3); }
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .ap-sidebar { width: 60px; }
+  .ap-sidebar-header h2, .ap-sidebar-header .ap-role, .ap-nav-item span:not(.ap-nav-icon), .ap-user-info div:last-child, .ap-logout-btn { display: none; }
+  .ap-sidebar-header { justify-content: center; }
+  .ap-nav-item { justify-content: center; padding: 10px; }
+  .ap-main { margin-left: 60px; }
+  .ap-dashboard-grid { grid-template-columns: 1fr; }
+  .ap-chat-sidebar { width: 200px; }
+}

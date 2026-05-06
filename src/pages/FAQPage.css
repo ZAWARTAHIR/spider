@@ -1,0 +1,93 @@
+.faq-page { min-height: 100vh; background: var(--bg); }
+
+.fq-hero { padding: 140px 40px 80px; text-align: center; position: relative; }
+.fq-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(139,92,246,0.06), transparent 60%); }
+.fq-hero-content { position: relative; max-width: 600px; margin: 0 auto; }
+.fq-tag { display: inline-block; font-size: 0.75rem; color: #c4b5fd; text-transform: uppercase; letter-spacing: 3px; font-weight: 600; margin-bottom: 16px; background: rgba(139,92,246,0.1); border: 1px solid rgba(139,92,246,0.15); padding: 6px 18px; border-radius: 50px; }
+.fq-hero h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; margin-bottom: 16px; }
+.fq-hero h1 span { background: linear-gradient(135deg, var(--accent), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.fq-hero p { color: var(--text2); font-size: 1rem; line-height: 1.7; }
+
+/* FAQ List */
+.fq-content { padding: 0 40px 80px; max-width: 750px; margin: 0 auto; }
+.fq-list { display: flex; flex-direction: column; gap: 10px; }
+
+.fq-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.fq-item:hover { border-color: rgba(99,102,241,0.15); }
+.fq-item.open { border-color: rgba(99,102,241,0.25); }
+
+.fq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  gap: 16px;
+}
+
+.fq-chevron {
+  flex-shrink: 0;
+  color: rgba(255,255,255,0.3);
+  transition: transform 0.3s, color 0.3s;
+}
+.fq-item.open .fq-chevron {
+  transform: rotate(180deg);
+  color: var(--accent-light);
+}
+
+.fq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+  padding: 0 22px;
+}
+.fq-item.open .fq-answer {
+  max-height: 300px;
+  padding: 0 22px 18px;
+}
+
+.fq-answer p {
+  color: var(--text2);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* CTA */
+.fq-cta { padding: 0 40px 100px; }
+.fq-cta-card {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 48px 36px;
+}
+.fq-cta-icon { font-size: 2.5rem; display: block; margin-bottom: 16px; }
+.fq-cta-card h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+.fq-cta-card p { color: var(--text2); font-size: 0.95rem; margin-bottom: 24px; }
+.fq-cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 768px) {
+  .fq-hero { padding: 120px 20px 60px; }
+  .fq-content { padding: 0 20px 60px; }
+  .fq-cta { padding: 0 20px 60px; }
+  .fq-cta-card { padding: 36px 24px; }
+  .fq-cta-actions { flex-direction: column; }
+  .fq-cta-actions .btn-primary, .fq-cta-actions .btn-outline { width: 100%; text-align: center; }
+}

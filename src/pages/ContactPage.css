@@ -1,0 +1,42 @@
+.contact-page { min-height: 100vh; background: var(--bg); }
+.cp-hero { padding: 140px 40px 80px; text-align: center; position: relative; }
+.cp-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(20,184,166,0.06), transparent 60%); }
+.cp-hero-content { position: relative; max-width: 600px; margin: 0 auto; }
+.cp-tag { display: inline-block; font-size: 0.75rem; color: var(--teal-light); text-transform: uppercase; letter-spacing: 3px; font-weight: 600; margin-bottom: 16px; background: rgba(20,184,166,0.1); border: 1px solid rgba(20,184,166,0.15); padding: 6px 18px; border-radius: 50px; }
+.cp-hero h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; margin-bottom: 16px; }
+.cp-hero h1 span { background: linear-gradient(135deg, var(--accent), var(--teal)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.cp-hero p { color: var(--text2); font-size: 1rem; line-height: 1.7; }
+
+.cp-content { padding: 0 40px 100px; max-width: 1100px; margin: 0 auto; }
+.cp-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; }
+
+/* Info */
+.cp-info { display: flex; flex-direction: column; gap: 16px; }
+.cp-info-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; transition: all 0.3s; }
+.cp-info-card:hover { border-color: rgba(99,102,241,0.2); transform: translateY(-2px); }
+.cp-info-icon { font-size: 1.5rem; display: block; margin-bottom: 10px; }
+.cp-info-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+.cp-info-card p { color: var(--text2); font-size: 0.85rem; line-height: 1.6; margin: 0; }
+.cp-social-links { display: flex; gap: 12px; flex-wrap: wrap; }
+.cp-social-links a { color: var(--accent-light); font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+.cp-social-links a:hover { color: var(--teal-light); }
+
+/* Form */
+.cp-form-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 36px; }
+.cp-form-wrap h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; }
+.cp-success { padding: 12px 16px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.15); border-radius: 10px; color: #86efac; font-size: 0.88rem; margin-bottom: 16px; }
+.cp-form { display: flex; flex-direction: column; gap: 16px; }
+.cp-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cp-field { display: flex; flex-direction: column; gap: 6px; }
+.cp-field label { font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.5); }
+.cp-field input, .cp-field textarea { padding: 12px 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; color: #fff; font-size: 0.9rem; font-family: inherit; outline: none; transition: border-color 0.3s; resize: vertical; }
+.cp-field input:focus, .cp-field textarea:focus { border-color: rgba(99,102,241,0.4); }
+.cp-field input::placeholder, .cp-field textarea::placeholder { color: rgba(255,255,255,0.2); }
+.cp-submit { align-self: flex-start; margin-top: 4px; }
+
+@media (max-width: 768px) {
+  .cp-grid { grid-template-columns: 1fr; }
+  .cp-form-row { grid-template-columns: 1fr; }
+  .cp-content { padding: 0 20px 60px; }
+  .cp-hero { padding: 120px 20px 60px; }
+}
